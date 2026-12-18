@@ -157,4 +157,4 @@ Ultroid is licensed under [GNU Affero General Public License](https://www.gnu.or
 
 ## SmarterASP deployment
 
-See the [Windows worker setup](deploy/smarterasp/README.md).
+See the [Linux and Windows worker setup](deploy/smarterasp/README.md).

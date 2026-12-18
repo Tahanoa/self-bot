@@ -1,4 +1,24 @@
-# Running Ultroid on SmarterASP
+# SmarterASP Linux worker
+
+Use a private, persistent application directory outside the web root.
+Check that Python App supports a long-running foreground command and outbound
+Telegram MTProto connections. A WSGI-only entry point or an idle-recycled
+website cannot guarantee continuous operation.
+
+Select Python 3.12 and install Git. In the app virtual environment run
+`python -m pip install -r deploy/smarterasp/requirements.txt` and
+`python -m pip check`. FFmpeg and MediaInfo enable media commands.
+
+Set API_ID, API_HASH and SESSION through private environment settings.
+For a single instance with persistent writable storage, Ultroid defaults to
+a local database. For external Redis set REDIS_URI and REDIS_PASSWORD.
+Keep the working directory private because the worker writes state and logs.
+
+Set the worker command to `python worker.py` with one instance and automatic
+restart on failure. Verify startup logs and a response to `.ping` in Telegram
+Saved Messages. Confirm the response again after restarting the worker.
+
+## Windows server alternative
 
 This deployment targets a Windows server with administrative access and
 permission to run a persistent Python process. Ultroid maintains an outbound
