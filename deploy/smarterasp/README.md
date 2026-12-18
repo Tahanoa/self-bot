@@ -11,6 +11,8 @@ MTProto and Redis connections before uploading credentials.
 2. Clone this repository to a private directory outside the IIS site root. Run
    `deploy\smarterasp\install.cmd` from Command Prompt using the account that will
    run the worker. Package installation needs access to PyPI and GitHub.
+   The installer omits the optional Instagrapi and TgCrypto packages to avoid
+   requiring a native compiler for those legacy dependencies.
 3. Copy `.env.sample` to `.env` and set `API_ID`, `API_HASH`, `SESSION`,
    `REDIS_URI`, and `REDIS_PASSWORD` as applicable. Use a private Redis service
    reachable from the server. Restrict access to the directory to the worker
